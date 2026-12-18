@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: pip install -e ".[test]"
+      - name: Download the public dataset (omniscale-ai/cascade-hunters, ~300 MB) to data/cascade_hunters
+        run: >
+          python -c "from huggingface_hub import snapshot_download as s;
+          s('omniscale-ai/cascade-hunters', repo_type='dataset', local_dir='data/cascade_hunters')"
+      - name: Run unit, regression and deliverable tests
+        run: pytest -v
