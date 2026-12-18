@@ -1,0 +1,13 @@
+{
+  "team": "Oleg Kuchmezov",
+  "repo": "https://github.com/kuchmezov/cascade-hunters-solution",
+  "video": "<video URL>",
+  "tags_include": [
+    "SPM/AFM",
+    "Digital Twin"
+  ],
+  "tags_exclude": [
+    "AI agents"
+  ],
+  "ai_note": "Development was assisted by AI coding agents; every number in this summary is produced by the scripts in the repository."
+}

@@ -1,0 +1,10 @@
+model,pinned_fraction,mean_pin_width_pos,hubbard_gap_meV,cnp_dip_ratio,mean_branch_energy_meV,mu_hartree_slope,zhang_sawtooth_r
+ongrid_th1.04_xi10_eps6,0.469,0.433,49.25,0.073,30.52,57.04,0.766
+ongrid_th1.06_xi10_eps6,0.416,0.4,44.75,0.077,32.16,58.56,0.687
+ongrid_th1.06_xi10_eps8,0.481,0.467,34.0,0.092,25.77,44.67,0.609
+ongrid_th1.06_xi10_eps10,0.506,0.5,28.0,0.105,21.04,36.26,0.588
+offgrid_th1.05_eps6_T5.8K,0.174,0.1,52.75,0.113,33.3,58.97,0.5
+offgrid_th1.05_eps6_T11.6K_u2,0.4,0.433,52.75,0.089,23.81,61.92,0.808
+offgrid_th1.05_eps6_T11.6K_lmf,0.378,0.367,54.25,0.065,29.9,57.68,0.749
+qmc_thf_11p6K,0.683,0.725,26.5,0.728,14.67,,
+qmc_8band_5p8K,0.561,0.692,26.5,0.536,16.97,,

@@ -1,0 +1,45 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Data and external solver (downloaded / cloned by the user, see README)
+data/
+external/
+
+# Large or regenerable artefacts
+results/cache/
+results/sbi/sbi_model.pkl
+results/val360/val_*/
+results/extreme60/ext_*/
+results/offgrid_dmft/**/nu_*.npz
+report/_build/
+
+# Local agent / editor workspace files (not part of the submission)
+.serena/
+.kiro/
+.claudeignore
+.codexignore
+.cursorignore
+.cursorrules
+.geminiignore
+.ignore
+.opencodeignore
+AGENTS.md
+CLAUDE.md
+PLAN.md
+HANDOFF.md
+BRAINSTORM.md
+
+# build artefacts of the summary and the video (rebuild with scripts/17 and scripts/18)
+report/summary.html
+report/video/build/
+report/video/*.mp4
+SUBMISSION.md

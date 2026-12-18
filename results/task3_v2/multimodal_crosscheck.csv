@@ -1,0 +1,6 @@
+dataset,panel,modality,metric,value,comparison
+xiao2026,fig4a,QTM flat-band (AA/K),gap_meV / pinned,34.0 meV / 0.57,"flat-band panel: gap 34 meV, pinned 0.57; Gamma-point panel: gap 16 meV, pinned 0.39"
+xiao2026,fig4b,QTM Gamma-point (c-band),gap_meV / pinned,16.0 meV / 0.39,"flat-band panel: gap 34 meV, pinned 0.57; Gamma-point panel: gap 16 meV, pinned 0.39"
+zhang2026,fig2c_mu (T=11.5K),Compressibility mu(nu),sawtooth_r over all 86 IPT grid cascades,"median 0.691, range 0.333..0.855","best grid cascade th1.04_w0.9_xi10_eps8 (post-hoc pick out of 86, not a fit)"
+zhang2026,fig2c_mu (T=11.5K),Compressibility mu(nu),"sawtooth_r / slope_ratio (IPT grid (1.06°, eps=6))",r = 0.687 / 0.064,linear background: exp 3.78 vs theory 58.6 meV per unit filling (not modelled here); the sawtooth after removing it is compared
+zhang2026,fig2c_mu (T=11.5K),Compressibility mu(nu),"sawtooth_r / slope_ratio (Off-grid +H_U2 (1.05°, eps=6))",r = 0.808 / 0.061,linear background: exp 3.78 vs theory 61.9 meV per unit filling (not modelled here); the sawtooth after removing it is compared

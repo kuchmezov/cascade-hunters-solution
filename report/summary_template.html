@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cascade Hunters — project summary</title>
+<style>
+  @page { size: A4; margin: 7.5mm 10mm 7.5mm 10mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 8.75pt; line-height: 1.16; color: #191919; }
+  h1 { font-size: 14pt; line-height: 1.15; margin: 0 0 2pt 0; font-weight: 700; }
+  .sub { color: #555; font-size: 8.6pt; margin: 0 0 3pt 0; }
+  .sub b { color: #191919; }
+  h2 { font-size: 10.4pt; margin: 4.5pt 0 1.5pt 0; padding-bottom: 1pt; border-bottom: 0.6pt solid #d9d9d9; font-weight: 700; break-after: avoid; page-break-after: avoid; }
+  h2 .tag { font-weight: 400; color: #666; font-size: 8.6pt; }
+  p { margin: 0 0 2.2pt 0; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 2.2pt 0; padding-left: 12pt; }
+  li { margin: 0 0 0.8pt 0; text-align: justify; }
+  .lead { margin: 0 0 2pt 0; }
+  .glance { background: #f2f6fc; border-left: 3pt solid #257de0; padding: 2.5pt 7pt; margin: 2pt 0 2pt 0; }
+  .glance ul { margin: 0; }
+  figure { margin: 2pt 0 2.5pt 0; break-inside: avoid; }
+  figure img { display: block; margin: 0 auto; }
+  figcaption { font-size: 7.9pt; line-height: 1.18; color: #444; margin-top: 1pt; text-align: justify; }
+  figcaption b { color: #191919; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.3pt; margin: 1.5pt 0 2.5pt 0; break-inside: avoid; }
+  th, td { padding: 1pt 4pt; border-bottom: 0.5pt solid #e0e0e0; text-align: left; vertical-align: top; }
+  th { font-weight: 700; border-bottom: 0.8pt solid #999; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .refs { font-size: 7.5pt; line-height: 1.17; color: #444; margin-top: 2pt; text-align: justify; }
+  code { font-family: Consolas, monospace; font-size: 8.1pt; }
+</style>
+</head>
+<body>
+
+<h1>Cascade Hunters: exact inversion of the STM measurement model, and solver-calibrated cascade features for real magic-angle graphene</h1>
+<div class="sub">ML for Microscopy Hackathon&nbsp;3 (15–17&nbsp;Dec&nbsp;2026) · Challenge&nbsp;2.3 <b>Cascade Hunters</b><span data-opt="team"> · Author: <b>{{TEAM}}</b></span><span data-opt="repo"> · Code: <b>{{REPO}}</b></span></div>
+
+<p class="lead">We <b>invert</b> the published forward model of the pseudo-experiments rather than learn it, with an amortised simulation-based-inference (SBI) classifier as independent check; for real samples, theory and experiment meet through physical cascade features computed by identical code on both.</p>
+<div class="glance"><ul>
+  <li><b>Task&nbsp;2 (scored): every validation item identified exactly</b> — official dev scorer <b>1.000</b> (60/60, 2σ coverage 1.00), 360/360 on an independent validation set from the public generator, 60/60 on out-of-distribution items with 3× the hard-level distortions (baseline 0.833 / 0.857 / 0.517). On all 240 hidden test items the best cascade beats the runner-up by ≥&nbsp;2.35× in loss.</li>
+  <li><b>Tasks&nbsp;1&nbsp;+&nbsp;3: measure the solver bias, then read the real samples.</b> With features defined identically on theory and data, IPT doubles both cascade energy scales relative to CT-QMC (CNP gap 54.8 vs 28.0&nbsp;meV; branch 46.3 vs 26.2&nbsp;meV). Raw IPT is rejected on 4 of the 5 testable STM maps; calibrated, <b>none is</b> (p&nbsp;≥&nbsp;0.08), held-out energies are <b>predicted within 2σ on 6/6 maps</b> (raw: 2/6), and the two measurements the challenge names as one device (Wong 2020, Oh 2021) <b>land 0.69σ apart</b>. The AA-site maps sit at <b>ε&nbsp;≈&nbsp;3.9–4.8</b>, the strong-coupling edge of the grid, by energy scale and by the scale-free gap/branch ratio.</li>
+  <li><b>θ at B&nbsp;=&nbsp;0 is practically unidentifiable — measured, not assumed:</b> the feature profile Δχ²(θ) stays ≤&nbsp;0.44 over 1.00–1.10°, and our Task&nbsp;2 inverter (480/480 on θ), fed <b>noiseless CT-QMC</b> at 1.05°, ε&nbsp;=&nbsp;6, returns the grid edge (<b>θ&nbsp;=&nbsp;1.00°, ε&nbsp;=&nbsp;8.0</b>). Task&nbsp;2 noise is 0.02× the θ signal; the IPT–QMC solver difference is 1.17× it (1.00× after rescaling). A magnetic field restores a geometric handle: the Středa spacing in Yu 2022 gives <b>1.048&nbsp;±&nbsp;0.011°</b> and <b>1.076&nbsp;±&nbsp;0.011°</b> (authors: 1.06°, 1.09°).</li>
+  <li><b>AB, 9&nbsp;T and all seven papers:</b> on the AB maps the remote-band valleys follow μ(ν) like Zhang 2026’s planar tunnelling (<b>r&nbsp;=&nbsp;0.95</b>; detrended sawtooth 0.72); at 9&nbsp;T only the CNP gap shrinks (−44&nbsp;%, 3.7σ; branch-only ε agrees with 0&nbsp;T within 0.36σ), a field effect outside the B&nbsp;=&nbsp;0 model. Late resets also appear with no tip at all (planar tunnelling +0.19, optical sensing +0.13), and the CT-QMC cascade melts at ≈&nbsp;41&nbsp;K (11.6&nbsp;K grid), as Zhang’s dμ/dn does (43&nbsp;K). Three new tbg-ipt cascades isolate the 2× bias to the IPT solver.</li>
+</ul></div>
+
+<h2>1&nbsp;&nbsp;Task&nbsp;2 — Identify <span class="tag">(scored; <code>submissions/test_submission.csv</code>)</span></h2>
+<ol>
+  <li><b>Model-free particle–hole pre-calibration.</b> Theory obeys A(ω,&nbsp;−ν)&nbsp;=&nbsp;A(−ω,&nbsp;ν); restoring this symmetry in a measured map fixes gate offset, lever-arm non-linearity and bias offset before any theory is consulted.</li>
+  <li><b>Screening of all 86 cascades</b> (numba) with the per-column setpoint scale and a smooth background eliminated in closed form, so tip glitches and column jitter cannot bias the ranking.</li>
+  <li><b>Profile likelihood</b>: 6-D, then 8-D (with Gauss–Hermite filling inhomogeneity) nuisance optimisation for the leading candidates; multi-start rescue if the best loss is anomalous.</li>
+  <li><b>Calibrated σ</b>: Bayesian model average of the inverter posterior and the SBI classifier — a quarter grid step where they agree, σθ&nbsp;=&nbsp;0.011 on the 6 test items where they differ by one θ step; 2σ coverage 1.00 on all validation sets.</li>
+</ol>
+<p><b>Robustness.</b> One code path for every set, using only <code>didv</code>, <code>bias</code>, <code>gate</code>; 4.8&nbsp;s per item on a laptop CPU. Without step&nbsp;1, 3 of 120 hard items need the rescue; with it, none. SBI alone reaches 0.983 on val360 and matches the inverter on all 240 test items within the near-hit tolerance (234 exactly).</p>
+<figure><img src="figures/fig1_task2.png" style="width:65%" alt="Task 2 accuracy">
+<figcaption><b>Fig.&nbsp;1.</b> Left: near-hit rate (|Δθ|&nbsp;≤&nbsp;0.02°, |Δε|&nbsp;≤&nbsp;1, same w0/w1) of the organisers’ baseline, our SBI cross-check and the physics inverter. Right: loss ratio of the second-best to the best grid cascade on every hidden test item.</figcaption></figure>
+
+<h2>2&nbsp;&nbsp;Task&nbsp;1 — Compare theory and experiment on the same features</h2>
+<p>Every map (IPT grid, CT-QMC, new tbg-ipt runs, STM data) is put on a common footing — 1.5&nbsp;meV resolution on a wide ±85&nbsp;meV grid (avoiding artificial clipping of wide-gap IPT models), flat-band background removed, columns normalised (removes the setpoint effect), ν from each panel’s gate calibration — and the same code measures, for holes and electrons separately, the <b>reset offset</b> after each integer ν (steepest drop of weight at E<sub>F</sub>), the <b>pinned-window width</b>, the <b>true Hubbard branch energy</b> (active opposite-sign side of E<sub>F</sub>, avoiding remote conduction bands at AB sites) and the <b>CNP gap</b>. Experimental error bars: spread over 31 analysis variants.</p>
+<ul>
+  <li><b>IPT vs CT-QMC at the reference point</b> (θ&nbsp;=&nbsp;1.05°, ε&nbsp;=&nbsp;6, w0/w1&nbsp;=&nbsp;0.8, 11.6&nbsp;K): IPT nearly doubles <i>both</i> energy scales — CNP gap 54.8 vs 28.0&nbsp;meV (×0.51), Hubbard branch 46.3 vs 26.2&nbsp;meV (×0.57) — and pins less (0.37 vs 0.51) and resets earlier (Δν&nbsp;=&nbsp;−0.18 vs −0.10).</li>
+  <li><b>Experiment (all 7 papers)</b>: STM CNP gaps (20–50&nbsp;meV) and branches (14–32&nbsp;meV) are CT-QMC-sized, with 9–17&nbsp;meV (±3) e–h asymmetry on Wong. Every STM map resets past integers (+0.03…+0.37, mean +0.21; IPT −0.18, QMC −0.10, strain −0.04, 8-band 0.00). So do probes with no tip — planar tunnelling (Zhang +0.19) and optical exciton sensing (Hu +0.13, positive at |ν|&nbsp;=&nbsp;2,&nbsp;3) — and the scanning-SET and QTM probes (Yu 6/6&nbsp;&gt;&nbsp;0, mean +0.22; Xiao +0.13): late resets are not just STM tip gating. QTM separates heavy <i>f</i> (gap 34&nbsp;meV, c-share 0.00) from Γ light <i>c</i> (16&nbsp;meV, c-share 1.00). With no fitted parameter, the CT-QMC Kondo peak at ν&nbsp;=&nbsp;−1.5 halves at <b>T½&nbsp;≈&nbsp;41&nbsp;K</b> (11.6&nbsp;K grid; Mott gap 57&nbsp;K), the cascade in Zhang’s dμ/dn at <b>43&nbsp;K</b>.</li>
+</ul>
+<figure><img src="figures/fig3_features_compact.png" style="width:85%" alt="features">
+<figcaption><b>Fig.&nbsp;2.</b> The four features for the 86 IPT grid cascades (blue; ◆ IPT at the CT-QMC point), CT-QMC (orange; ● THF 11.6&nbsp;K, ■ +0.15&nbsp;% strain, ▲ 46&nbsp;K) and the STM panels (black; ● hole, □ electron side, ±1σ over analysis variants): 1–2 Wong 2020 device A (full map, high-res), 3–4 device B (0&nbsp;T, 9&nbsp;T), 5 Oh 2021, 6 Choi 2021.</figcaption></figure>
+
+<h2 style="page-break-before: always; margin-top: 0;">3&nbsp;&nbsp;Task&nbsp;3 — Explore: where the real samples sit <span class="tag">(<code>submissions/real_experiments_submission.csv</code>)</span></h2>
+<p><b>What can a fit learn?</b> An emulator over all 86 grid cascades (energies linear in θ, 1/ε, w0/w1 plus a 1/ε·w0/w1 term, monotonic in U/ε; RMS 1.7&nbsp;meV on gap, 3.7&nbsp;meV on branch): ε&nbsp;4&nbsp;→&nbsp;10 shifts the gap by −45&nbsp;meV and the branch by −24&nbsp;meV; w0/w1&nbsp;0.7&nbsp;→&nbsp;0.9 by +13 and +3.6&nbsp;meV; θ&nbsp;1.00&nbsp;→&nbsp;1.10° by only 0–9&nbsp;meV per slice (sign set by w0/w1), degenerate with ε and below the ≈&nbsp;8&nbsp;meV calibration uncertainty. Resets and pinned widths carry little ε information (−0.02 and +0.11 over ε&nbsp;4&nbsp;→&nbsp;10, against errors of 0.05–0.11), so they are held out as tests.
+<b>Blind fit:</b> flat priors θ&nbsp;1.00–1.10°, ε&nbsp;2.5–14, w0/w1&nbsp;0.7–0.9 on the gap and both branches (one degree of freedom); χ² splits exactly into a particle–hole-symmetric and an antisymmetric part, χ²&nbsp;=&nbsp;χ²<sub>sym</sub>&nbsp;+&nbsp;χ²<sub>asym</sub>; measured θ compared strictly afterwards.</p>
+<table>
+<tr><th>STM panel (device, site)</th><th class="n">ε, raw IPT</th><th class="n">ε, QMC-calibrated [68&nbsp;%]</th><th class="n">χ² raw → QMC (sym + asym)</th><th class="n">w0/w1</th><th class="n">θ post. / meas.</th></tr>
+<tr><td>Wong 2020 Fig.&nbsp;1c, full map (device A, AA)</td><td class="n">8.0</td><td class="n"><b>4.8</b> [3.8, 5.7]</td><td class="n">10.0 → <b>1.2</b> (0.2 + 0.8)</td><td class="n">0.83</td><td class="n">prior / 1.06°</td></tr>
+<tr><td>Wong 2020 Fig.&nbsp;1c, high-res file (A, AA)</td><td class="n">7.9</td><td class="n"><b>4.8</b> [3.7, 5.9]</td><td class="n">6.6 → <b>0.5</b> (0.5 + 0.0)</td><td class="n">0.82</td><td class="n">prior / 1.06°</td></tr>
+<tr><td>Wong 2020 Fig.&nbsp;3a, 0&nbsp;T (device B, AB)</td><td class="n">10.2</td><td class="n"><b>6.7</b> [4.9, 8.5]</td><td class="n">6.2 → <b>1.7</b> (0.3 + 1.1)</td><td class="n">0.81</td><td class="n">prior / 1.05°</td></tr>
+<tr><td>Wong 2020 Fig.&nbsp;3b, 9&nbsp;T (B, AB)</td><td class="n">12.9</td><td class="n"><b>8.2</b> [5.8, 10.9]</td><td class="n">9.4 → <b>3.0</b> (0.2 + 2.7)</td><td class="n">0.81</td><td class="n">prior / 1.05°</td></tr>
+<tr><td>Oh 2021 Fig.&nbsp;1c (device A, AA, 0.4&nbsp;% strain)</td><td class="n">7.1</td><td class="n"><b>3.9</b> [3.3, 4.5]</td><td class="n">4.6 → <b>0.05</b> (0.0 + 0.05)</td><td class="n">0.83</td><td class="n">prior / 1.13°</td></tr>
+<tr><td>Choi 2021 Fig.&nbsp;4a (AB, on WSe₂)</td><td class="n">11.0</td><td class="n"><b>6.8</b> [5.0, 8.7]</td><td class="n">0.4 → <b>0.13</b> (0.0 + 0.12)</td><td class="n">0.81</td><td class="n">prior / 1.06°</td></tr>
+</table>
+<ul>
+  <li><b>The solver bias decides the reading.</b> Raw IPT is rejected (p&nbsp;=&nbsp;0.002–0.03) on 4 of the 5 maps with a degree of freedom and reads ε&nbsp;=&nbsp;7.1–12.9; calibrated, none is (p&nbsp;≥&nbsp;0.08) and ε drops to 3.9–8.2. <b>Held out</b>, the calibrated model predicts the gap from the branches on 6/6 maps (raw 2/6) and the branches from the gap on 6/6 (raw 3/6); resets (2/6) and pinned widths (4/6) are not predicted — the missing physics of Task&nbsp;1.</li>
+  <li><b>Consistency, AB &amp; 9&nbsp;T diagnostics.</b> Wong 2020 &amp; Oh 2021 Fig.&nbsp;1c (one device per challenge): ε&nbsp;=&nbsp;4.8&nbsp;±&nbsp;1.1 vs 3.9&nbsp;±&nbsp;0.7, <b>0.69σ apart</b> (joint LRT Δχ²&nbsp;=&nbsp;0.36, p&nbsp;=&nbsp;0.55; overlap 0.86); Wong Fig.&nbsp;1c files: 0.04σ. On the AB maps (Wong 3a/3b) the remote-band valleys in a fixed [20,&nbsp;75]&nbsp;meV window sit Δ<sub>rem</sub>&nbsp;=&nbsp;91&nbsp;±&nbsp;5 (0&nbsp;T) and 94&nbsp;±&nbsp;3&nbsp;meV (9&nbsp;T) apart; their midpoint tracks Zhang 2026’s μ(ν) (<b>r&nbsp;=&nbsp;0.95</b> at 0&nbsp;T, detrended 0.72; <b>0.89</b> at 9&nbsp;T). At 9&nbsp;T the CNP gap narrows 35.5→20&nbsp;meV (3.7σ) while the branches do not (20→23.9&nbsp;meV; branch-only ε agrees with 0&nbsp;T within <b>0.36σ</b>). The mechanism is open: K-IVC order in CT-QMC cuts the gap the same way, and at 9&nbsp;T the flux per moiré cell is already Φ/Φ₀&nbsp;≈&nbsp;0.34.</li>
+  <li><b>AA coupling, practical θ limit &amp; Středa check.</b> AA maps sit at ε&nbsp;=&nbsp;3.9–4.8 (gap/branch 1.71–2.09); heterostrain could mimic part of this, since +0.15&nbsp;% strain alone raises the CT-QMC gap/branch by 35&nbsp;% (1.07→1.44). At B&nbsp;=&nbsp;0 the profile Δχ²(θ) stays ≤&nbsp;0.44 across 1.00–1.10° (Oh’s 1.13° tested off-grid), and our 480/480 V2 inverter, fed noiseless CT-QMC (1.05°, ε&nbsp;=&nbsp;6), returns 1.00°, ε&nbsp;=&nbsp;8.0 (L2/L1&nbsp;=&nbsp;1.03×). At B&nbsp;&gt;&nbsp;0 the Středa spacing on both Yu 2022 devices gives <b>1.048&nbsp;±&nbsp;0.011°</b> (vs 1.06°) and <b>1.076&nbsp;±&nbsp;0.011°</b> (vs 1.09°).</li>
+</ul>
+<figure><img src="figures/fig4_task3.png" style="width:76%" alt="Task 3 fits">
+<figcaption><b>Fig.&nbsp;3.</b> Left: ε posteriors (mean, 68&nbsp;%) from the raw IPT emulator and after CT-QMC calibration, with χ². Right: CNP gap vs branch energy for the IPT grid (blue), CT-QMC-calibrated grid (open orange), CT-QMC (orange) and STM maps 1–6 (dashed: gap/branch ratio). Deep-physics proofs &amp; T* curves: <code>report/figures/fig6_deep_physics.png</code>.</figcaption></figure>
+
+<h2>4&nbsp;&nbsp;Stretch — new tbg-ipt cascades <span class="tag">(ν step 0.1, ε&nbsp;=&nbsp;6, w0/w1&nbsp;=&nbsp;0.8; <code>scripts/15_stretch_runs.py</code>; same feature code)</span></h2>
+<table>
+<tr><th>cascade</th><th class="n">CNP gap (meV)</th><th class="n">branch (meV)</th><th class="n">pinned width</th><th class="n">reset Δν</th></tr>
+<tr><td>IPT grid, θ&nbsp;=&nbsp;1.05°, 11.6&nbsp;K</td><td class="n">54.8</td><td class="n">46.3</td><td class="n">0.37</td><td class="n">−0.18</td></tr>
+<tr><td><b>new:</b> IPT + CT-QMC mean field (<code>lmf</code>), 1.05°</td><td class="n">55.0</td><td class="n">47.7</td><td class="n">0.35</td><td class="n">−0.20</td></tr>
+<tr><td><b>new:</b> IPT at T&nbsp;=&nbsp;5.8&nbsp;K, 1.05° (step 0.1, 34/38 conv.)</td><td class="n">49.0</td><td class="n">40.6</td><td class="n">0.30</td><td class="n">−0.22</td></tr>
+<tr><td><b>new:</b> IPT at θ&nbsp;=&nbsp;1.13° (off grid, 11.6&nbsp;K)</td><td class="n">49.0</td><td class="n">38.6</td><td class="n">0.33</td><td class="n">−0.25</td></tr>
+<tr><td>CT-QMC, θ&nbsp;=&nbsp;1.05°, 11.6&nbsp;K (reference)</td><td class="n">28.0</td><td class="n">26.2</td><td class="n">0.51</td><td class="n">−0.10</td></tr>
+<tr><td>Oh 2021 data (measured θ&nbsp;=&nbsp;1.13°, 0.4% strain)</td><td class="n">50.0</td><td class="n">29.2</td><td class="n">0.42</td><td class="n">+0.23</td></tr>
+</table>
+<p><b>Impurity solver, not mean field or temperature:</b> replacing the Hartree–Fock mean field inside IPT by Crippa’s CT-QMC mean field (<code>lmf</code>) leaves every feature unchanged, and cooling to <b>5.8&nbsp;K</b> trims the energies by only 11–12&nbsp;% (gap 49.0 vs 28.0&nbsp;meV in CT-QMC): the factor of two is the second-order IPT self-energy, which the Task&nbsp;3 calibration corrects. <b>Oh 2021 at its measured 1.13°</b> (THF parameters extrapolated linearly, residual &lt;&nbsp;1.5&nbsp;%): IPT’s gap and branch drop by 11 and 17&nbsp;%. A larger angle makes the cascade smaller, so Oh’s large gap needs strong coupling (calibrated ε&nbsp;≈&nbsp;3.9), not a different angle. The U₂ Hartree term leaves the gap at 53&nbsp;meV.</p>
+
+<h2>5&nbsp;&nbsp;Reproducibility and limitations</h2>
+<p>Numbered pipeline + <code>cascade-bayes</code> CLI, CPU only (Task&nbsp;2 ≈&nbsp;30&nbsp;min on 4 cores, Tasks&nbsp;1/3 + deep diagnostics ≈&nbsp;2.5&nbsp;min, stretch 0.5–1.5&nbsp;h); <b>19 automated tests</b> (CI on GitHub Actions). Limitations: CT-QMC calibration is anchored at one point (30&nbsp;% systematic error); 1 dof per fit (held-out checks &amp; consistency pairs are the real tests); AA intervals extrapolate below ε&nbsp;=&nbsp;4 in 1/ε; local B&nbsp;=&nbsp;0 paramagnetic theory diagnoses rather than fits AB scales, late resets, e–h asymmetry and 9&nbsp;T gaps; 4/38 fillings at 5.8&nbsp;K did not converge. {{AI_NOTE}}</p>
+<div class="refs"><b>References.</b> THF/DMFT: G.&nbsp;Rai, L.&nbsp;Crippa <i>et al.</i>, PRX 14, 031045 (2024); params: D.&nbsp;Călugăru <i>et al.</i>, arXiv:2303.03429; solver/data: tbg-ipt, omniscale-ai/cascade-hunters (CT-QMC: L.&nbsp;Crippa). Exp.: Wong <i>et al.</i>, Nature 582 (2020); Oh <i>et al.</i>, Nature 600 (2021); Choi <i>et al.</i>, Nat. Phys. 17 (2021); Yu <i>et al.</i>, Nat. Phys. 18 (2022); Hu <i>et al.</i>, Nat. Commun. (2025); Zhang <i>et al.</i>, Nat. Commun. (2026); Xiao <i>et al.</i>, Nature 653 (2026).</div>
+
+</body>
+</html>

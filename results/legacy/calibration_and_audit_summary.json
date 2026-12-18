@@ -1,0 +1,204 @@
+{
+  "uq": {
+    "temp_scale": 0.06,
+    "temp_floor": 0.0002,
+    "sf_theta": 0.005,
+    "sf_eps": 0.25,
+    "sf_w": 0.025,
+    "val_ext_cov": 1.0,
+    "mean_th_sig": 0.005008888939310931,
+    "mean_ep_sig": 0.2500000809103666
+  },
+  "scores": {
+    "dev": {
+      "medium": {
+        "n": 20,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "easy": {
+        "n": 20,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "hard": {
+        "n": 20,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "overall": 1.0
+    },
+    "val360": {
+      "easy": {
+        "n": 120,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "medium": {
+        "n": 120,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "hard": {
+        "n": 120,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "overall": 1.0
+    },
+    "extreme60": {
+      "hard": {
+        "n": 60,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "overall": 1.0
+    },
+    "ablation_nosym": {
+      "hard": {
+        "n": 120,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "overall": 1.0
+    }
+  },
+  "test_cross_verification": {
+    "total": 240,
+    "exact_agree_vs_sbi": 234,
+    "near_agree_vs_sbi": 240,
+    "n_audited": 0,
+    "min_loss_ratio": 2.3546543737575365,
+    "median_loss_ratio": 46.930232548482685,
+    "disagreements": [
+      {
+        "idx": 31,
+        "id": "pe_1260",
+        "level": "hard",
+        "phys_c": "th1.08_w0.9_xi10_eps8",
+        "sbi_c": "th1.10_w0.9_xi10_eps8",
+        "phys_L": 0.00035,
+        "phys_rat": 162.001,
+        "phys_corr": 1.0,
+        "sbi_p": 0.426,
+        "near_agree": 1
+      },
+      {
+        "idx": 55,
+        "id": "pe_2074",
+        "level": "hard",
+        "phys_c": "th1.08_xi10_eps5",
+        "sbi_c": "th1.06_xi10_eps5",
+        "phys_L": 0.00439,
+        "phys_rat": 3.581,
+        "phys_corr": 0.9936,
+        "sbi_p": 0.598,
+        "near_agree": 1
+      },
+      {
+        "idx": 197,
+        "id": "pe_7544",
+        "level": "hard",
+        "phys_c": "th1.02_w0.7_xi10_eps4",
+        "sbi_c": "th1.04_w0.7_xi10_eps4",
+        "phys_L": 0.00041,
+        "phys_rat": 70.622,
+        "phys_corr": 0.9992,
+        "sbi_p": 0.526,
+        "near_agree": 1
+      },
+      {
+        "idx": 221,
+        "id": "pe_8615",
+        "level": "hard",
+        "phys_c": "th1.08_xi10_eps5",
+        "sbi_c": "th1.06_xi10_eps5",
+        "phys_L": 0.00498,
+        "phys_rat": 4.242,
+        "phys_corr": 0.996,
+        "sbi_p": 0.539,
+        "near_agree": 1
+      },
+      {
+        "idx": 223,
+        "id": "pe_8906",
+        "level": "hard",
+        "phys_c": "th1.04_w0.7_xi10_eps6",
+        "sbi_c": "th1.06_w0.7_xi10_eps6",
+        "phys_L": 0.0027,
+        "phys_rat": 8.835,
+        "phys_corr": 0.9831,
+        "sbi_p": 0.744,
+        "near_agree": 1
+      },
+      {
+        "idx": 224,
+        "id": "pe_9029",
+        "level": "hard",
+        "phys_c": "th1.04_w0.9_xi10_eps10",
+        "sbi_c": "th1.06_w0.9_xi10_eps10",
+        "phys_L": 0.00039,
+        "phys_rat": 136.152,
+        "phys_corr": 1.0,
+        "sbi_p": 0.708,
+        "near_agree": 1
+      }
+    ]
+  },
+  "test_distribution": {
+    "theta": {
+      "1.0": 45,
+      "1.02": 45,
+      "1.04": 31,
+      "1.06": 46,
+      "1.08": 39,
+      "1.1": 34
+    },
+    "eps": {
+      "4.0": 34,
+      "5.0": 14,
+      "6.0": 46,
+      "7.0": 23,
+      "8.0": 47,
+      "9.0": 14,
+      "10.0": 62
+    },
+    "w0w1": {
+      "0.7": 50,
+      "0.8": 122,
+      "0.9": 68
+    }
+  }
+}

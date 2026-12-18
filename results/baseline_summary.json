@@ -1,0 +1,74 @@
+{
+  "dev": {
+    "medium": {
+      "n": 20,
+      "missing": 0,
+      "exact": 0.55,
+      "near": 0.75,
+      "mean_dtheta": 0.015000000000000013,
+      "mean_deps": 0.1,
+      "coverage_2sigma": null
+    },
+    "easy": {
+      "n": 20,
+      "missing": 0,
+      "exact": 0.9,
+      "near": 0.95,
+      "mean_dtheta": 0.0050000000000000044,
+      "mean_deps": 0.0,
+      "coverage_2sigma": null
+    },
+    "hard": {
+      "n": 20,
+      "missing": 0,
+      "exact": 0.7,
+      "near": 0.85,
+      "mean_dtheta": 0.010000000000000009,
+      "mean_deps": 0.05,
+      "coverage_2sigma": null
+    },
+    "overall": 0.8333333333333334
+  },
+  "val360": {
+    "easy": {
+      "n": 120,
+      "missing": 0,
+      "exact": 0.8583333333333333,
+      "near": 0.9666666666666667,
+      "mean_dtheta": 0.00366666666666667,
+      "mean_deps": 0.008333333333333333,
+      "coverage_2sigma": null
+    },
+    "medium": {
+      "n": 120,
+      "missing": 0,
+      "exact": 0.675,
+      "near": 0.925,
+      "mean_dtheta": 0.008666666666666675,
+      "mean_deps": 0.041666666666666664,
+      "coverage_2sigma": null
+    },
+    "hard": {
+      "n": 120,
+      "missing": 0,
+      "exact": 0.6166666666666667,
+      "near": 0.775,
+      "mean_dtheta": 0.014333333333333345,
+      "mean_deps": 0.15,
+      "coverage_2sigma": null
+    },
+    "overall": 0.8569444444444444
+  },
+  "extreme60": {
+    "hard": {
+      "n": 60,
+      "missing": 0,
+      "exact": 0.45,
+      "near": 0.5166666666666667,
+      "mean_dtheta": 0.022666666666666686,
+      "mean_deps": 0.6333333333333333,
+      "coverage_2sigma": null
+    },
+    "overall": 0.5166666666666667
+  }
+}

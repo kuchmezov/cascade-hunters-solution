@@ -1,0 +1,27 @@
+{
+ "source": "cascade_hunters.params: grid parameters (Calugaru et al., arXiv:2303.03429, xi = 10 nm), linear in theta and w0/w1, interactions scaled as 1/eps",
+ "point": {
+  "theta": 1.05,
+  "w0w1": 0.8,
+  "xi_nm": 10,
+  "eps": 6.0
+ },
+ "thf": {
+  "THETA": 1.05,
+  "GAMMA": -24.754,
+  "M": 3.6875,
+  "VSTAR": -4301.5,
+  "VSTARP": 1622.5,
+  "VSTARPP": -33.15,
+  "LAM_AM": 0.3375,
+  "U": 57.955,
+  "U2": 2.1550000000000002,
+  "W1": 44.03,
+  "W3": 50.205,
+  "J": 16.384999999999998,
+  "KDH": 4.885,
+  "V": 48.33292999346186,
+  "XI": 100.0,
+  "WAV": 47.1175
+ }
+}

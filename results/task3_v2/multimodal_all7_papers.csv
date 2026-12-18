@@ -1,0 +1,6 @@
+paper,probe,has_stm_tip,mean_reset_offset,reset_range,key_finding
+Wong 2020 + Oh 2021 + Choi 2021 (6 maps),STM (with tip),True,0.20606060606060606,+0.03..+0.37,All 6 STM maps reset past integers (mean +0.21); energy scales fit after QMC calibration
+"Zhang 2026 (fig2b/2c, 4.5-87 K)",Planar tunnelling through hBN (no tip),False,0.1868733333333333,+0.12..+0.26,"Peaks at nu=[1.12, 2.26, 3.18]; T_half=42.7 K matches CT-QMC nu=-1.5 (41.4 K); dmu/dnu=3.78 meV/nu"
+"Yu 2022 (fig1c 0T, fig1d & ext4 B-field)","Scanning SET compressibility (SET tip, no tunnelling)",False,0.21352837060485452,+0.10..+0.32 (6/6 > 0),All 6 hole & electron steepest-rise resets > 0 (mean +0.22); blind Streda theta: 1.048+-0.011 (vs 1.06) & 1.076+-0.011 (vs 1.09)
+"Hu 2025 (fig1c, 1.7 K)",Optical 2s-exciton sensing (no tip),False,0.1260915638414424,-0.27..+0.40,"Optical (no tip) transitions shift past integers at |nu|=2,3 (+0.10..+0.40; negative at |nu|=1; mean +0.13)"
+"Xiao 2026 (fig4a/4b & mu, 4 K)",Momentum-resolved QTM,False,0.1291666666666666,+0.07..+0.18 (2D-rectified),"Flat-band selects Af_cal (c_share=0.00, gap 34 meV), Gamma selects Ac (c_share=1.00, gap 16 meV); dmu/dnu=10.0 & 8.1 meV/nu (6-15x below bare IPT Hartree 58.6)"

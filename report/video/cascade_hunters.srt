@@ -1,0 +1,99 @@
+1
+00:00:00,220 --> 00:00:01,286
+Cascade Hunters.
+
+2
+00:00:01,286 --> 00:00:06,547
+For the scored pseudo-experiments, we invert the STM measurement model exactly.
+
+3
+00:00:06,547 --> 00:00:14,140
+For real samples, we first measure the bias of the fast IPT solver against CT-QMC, and only then read the samples.
+
+4
+00:00:14,740 --> 00:00:19,770
+In magic-angle graphene, tunnelling spectra jump and reset at every integer filling.
+
+5
+00:00:19,770 --> 00:00:20,848
+This is a cascade.
+
+6
+00:00:20,848 --> 00:00:29,231
+The organisers simulated eighty-six cascades with DMFT, varying the twist angle, the dielectric screening epsilon, and the tunnelling ratio.
+
+7
+00:00:29,231 --> 00:00:32,524
+Which simulation matches a real microscope measurement?
+
+8
+00:00:33,124 --> 00:00:37,569
+Instead of training a black box, we invert the published measurement model directly.
+
+9
+00:00:37,569 --> 00:00:44,500
+Theory is particle-hole symmetric, so the asymmetry of a measured map reveals the gate and bias distortions, completely model-free.
+
+10
+00:00:44,500 --> 00:00:53,284
+Next, all eighty-six cascades are screened with setpoint scale and background eliminated in closed form, and the leading candidates are refined by profile likelihood.
+
+11
+00:00:53,884 --> 00:01:04,827
+Every validation item is identified exactly: sixty of sixty on the official scorer, three hundred sixty of three hundred sixty on fresh data, and sixty of sixty at three-times out-of-distribution distortion.
+
+12
+00:01:04,827 --> 00:01:13,708
+On all two hundred forty hidden test items, the winner beats the runner-up by at least two point three five times, matching an independent SBI classifier on every item.
+
+13
+00:01:14,308 --> 00:01:24,831
+For real data, identical code measures four features on theory and experiment: the reset after each integer, the pinned window, the Hubbard branch, and the charge-neutrality gap.
+
+14
+00:01:24,831 --> 00:01:34,941
+At the reference point, IPT nearly doubles both energy scales relative to CT-QMC: fifty-five versus twenty-eight meV on the gap, forty-six versus twenty-six on the branch.
+
+15
+00:01:34,941 --> 00:01:37,660
+And every sample resets later than any solver.
+
+16
+00:01:38,260 --> 00:01:46,886
+Raw IPT is rejected on four of five testable maps; calibrated to CT-QMC, none is rejected, and held-out energies are predicted on all six.
+
+17
+00:01:46,886 --> 00:01:55,324
+Wong twenty-twenty and Oh twenty-twenty-one agree within zero point seven sigma, p equals zero point five five, at epsilon around four.
+
+18
+00:01:55,924 --> 00:02:07,865
+At zero field, theta is practically unidentifiable: fed noiseless CT-QMC at one point zero five degrees, our exact inverter lands on the grid edge, because the solver error is as large as the whole theta signal.
+
+19
+00:02:07,865 --> 00:02:14,939
+A magnetic field restores a geometric handle: the Streda spacing in Yu's data returns both twist angles to about one percent.
+
+20
+00:02:14,939 --> 00:02:20,428
+At nine tesla only the charge-neutrality gap shrinks, a field effect beyond the zero-field model.
+
+21
+00:02:21,028 --> 00:02:24,572
+For the stretch goal, we ran three new full solver cascades.
+
+22
+00:02:24,572 --> 00:02:36,443
+Putting Crippa's CT-QMC mean field inside IPT changes nothing, and cooling to five point eight Kelvin trims energies by only eleven percent: the factor of two comes from the IPT impurity solver itself.
+
+23
+00:02:36,443 --> 00:02:41,404
+At Oh's one point one three degrees the cascade shrinks, confirming strong coupling.
+
+24
+00:02:42,004 --> 00:02:49,775
+Every number, figure and cascade is reproducible on a laptop CPU with nineteen automated tests and a command-line tool.
+
+25
+00:02:49,775 --> 00:02:50,428
+Thank you.

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cascade-bayes"
+version = "0.1.0"
+description = "Exact inversion of the STM measurement model and solver-calibrated cascade features for magic-angle graphene (ML for Microscopy Hackathon 3, challenge 2.3 Cascade Hunters)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+    "pandas>=2.1",
+    "numba>=0.59",
+    "huggingface_hub>=0.24",
+    # organisers' starter kit (loaders, forward model, scorer), pinned to the commit used for the submission
+    "cascade-hunters @ git+https://github.com/omniscale-ai/cascade-hunters@8939a6f1ddae4e637b2b1c8d1a9452294f72674d",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+video = ["edge-tts>=7.0"]
+
+[project.scripts]
+cascade-bayes = "cascade_bayes.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

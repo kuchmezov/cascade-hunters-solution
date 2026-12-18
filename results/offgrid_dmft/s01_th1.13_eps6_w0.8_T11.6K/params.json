@@ -1,0 +1,27 @@
+{
+ "source": "linear extrapolation in theta of the cascade_hunters.params grid parameters (Calugaru et al., arXiv:2303.03429, xi = 10 nm) through the nodes theta = 1.00-1.10; interactions scaled as 1/eps",
+ "point": {
+  "theta": 1.13,
+  "w0w1": 0.8,
+  "xi_nm": 10,
+  "eps": 6.0
+ },
+ "thf": {
+  "THETA": 1.13,
+  "GAMMA": -36.246680952380885,
+  "M": -5.668980952380906,
+  "VSTAR": -4562.5714285714275,
+  "VSTARP": 1703.1809523809525,
+  "VSTARPP": -24.497619047619096,
+  "LAM_AM": 0.3527666666666666,
+  "U": 59.13180952380952,
+  "U2": 2.7231428571428546,
+  "W1": 51.643952380952335,
+  "W3": 56.17485714285712,
+  "J": 18.335571428571424,
+  "KDH": 4.472238095238099,
+  "V": 55.74382439440856,
+  "XI": 100.0,
+  "WAV": 53.9094047619047
+ }
+}

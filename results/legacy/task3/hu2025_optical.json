@@ -1,0 +1,11 @@
+{
+ "dataset": "hu2025/fig1c",
+ "reported_twist_deg": 1.09,
+ "opt_reset_-3": -3.292,
+ "opt_reset_-2": -1.848,
+ "opt_reset_-1": -0.929,
+ "opt_reset_+0": 0.047,
+ "opt_reset_+1": 1.135,
+ "opt_reset_+2": 1.679,
+ "opt_reset_+3": 2.636
+}
